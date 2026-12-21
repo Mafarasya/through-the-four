@@ -30,6 +30,10 @@ Jangan unduh lagu lewat situs ini. Taruh file yang sudah ada, lalu reload.
 
 Foto, lagu, dan surat ada di folder `content/`, bukan di `public/`.
 
+## Masuk
+
+Situs meminta kata sandi dulu. Sandinya dibaca dari environment variable `ADMIN_PASSWORD`, bukan ditulis di halaman. Foto, lagu, surat, dan file situsnya baru dikirim setelah kata sandi itu cocok.
+
 ## Jawaban
 
 Tiga pilihan di akhir tidak disimpan di situs. Setelah dipilih, situs membuka WhatsApp ke 6282245671942 dengan jawabannya sudah terisi. Link **kirim lewat WhatsApp** tetap ada kalau chatnya belum terbuka.
