@@ -30,8 +30,10 @@ Jangan unduh lagu lewat situs ini. Taruh file yang sudah ada, lalu reload.
 
 Foto, lagu, dan surat ada di folder `content/`, bukan di `public/`.
 
+## Masuk
+
+Halaman depan meminta kata sandi dulu. Sandinya ditulis di kode halaman, bukan disimpan sebagai secret.
+
 ## Jawaban
 
-Tiga pilihan di akhir disimpan di situs. Tidak ada kiriman WhatsApp.
-
-Setelah Valen memilih, situs menampilkan konfirmasi pelan. Jawaban yang tersimpan bisa dibuka di `/for-vian`. Halaman itu tidak ditautkan dari situs utama.
+Tiga pilihan di akhir tidak disimpan di situs. Setelah dipilih, situs membuka WhatsApp ke 6282245671942 dengan jawabannya sudah terisi. Link **kirim lewat WhatsApp** tetap ada kalau chatnya belum terbuka.
