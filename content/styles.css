@@ -107,58 +107,6 @@ p { margin: 0; }
   border: 0;
   cursor: pointer;
 }
-.lock {
-  min-height: 100dvh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 32px 22px 48px;
-  position: relative;
-  z-index: 5;
-  background:
-    radial-gradient(680px 400px at 50% 22%, rgba(255, 196, 140, 0.22), transparent 66%);
-}
-.lock[hidden], .opening[hidden] { display: none; }
-.lock-title {
-  font-size: clamp(2.2rem, 9vw, 4rem);
-  margin: 16px 0 8px;
-}
-.lock-line { color: var(--muted); }
-.lock-form {
-  width: min(100%, 280px);
-  margin-top: 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-}
-.lock-label {
-  color: var(--gold);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  font-size: 0.72rem;
-}
-.lock-input {
-  width: 100%;
-  border: 1px solid rgba(246, 239, 230, 0.35);
-  border-radius: 999px;
-  background: rgba(28, 12, 16, 0.42);
-  color: var(--paper);
-  padding: 12px 16px;
-  text-align: center;
-}
-.lock-input:focus {
-  outline: none;
-  border-color: var(--rose);
-}
-.lock-btn {
-  margin-top: 8px;
-  opacity: 1;
-  animation: none;
-}
-.lock-error { color: var(--rose); }
 .start-btn {
   margin-top: 34px;
   background: transparent;

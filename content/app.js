@@ -1,7 +1,5 @@
 (() => {
   const WA_NUMBER = "6282245671942";
-  const SITE_PASSWORD = "kitamenyenangkan";
-  const UNLOCK_KEY = "through-the-four-open";
   const MUSIC_CANDIDATES = [
     "audio/coming-up-roses.mp3",
     "audio/theres-only-me-and-you.mp3",
@@ -15,10 +13,6 @@
     waktu: "aku butuh waktu dulu"
   };
 
-  const lock = document.getElementById("lock");
-  const lockForm = document.getElementById("lockForm");
-  const lockInput = document.getElementById("lockInput");
-  const lockError = document.getElementById("lockError");
   const opening = document.getElementById("opening");
   const startBtn = document.getElementById("startBtn");
   const story = document.getElementById("story");
@@ -57,35 +51,6 @@
     const text = `Hai Vian, jawaban aku: ${label}`;
     return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   }
-
-  function showOpening() {
-    lock.hidden = true;
-    opening.hidden = false;
-  }
-
-  function unlockSite() {
-    try { sessionStorage.setItem(UNLOCK_KEY, "1"); } catch (err) {}
-    showOpening();
-  }
-
-  try {
-    if (sessionStorage.getItem(UNLOCK_KEY) === "1") showOpening();
-    else lockInput.focus();
-  } catch (err) {
-    lockInput.focus();
-  }
-
-  lockForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    if (lockInput.value === SITE_PASSWORD) {
-      lockError.hidden = true;
-      unlockSite();
-      return;
-    }
-    lockError.hidden = false;
-    lockInput.value = "";
-    lockInput.focus();
-  });
 
   function allMemoryPhotos() {
     const photos = [];
