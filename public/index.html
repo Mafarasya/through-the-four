@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a1c24" />
+  <title>buat Valen, dari Vian</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="opening" id="opening">
+    <p class="opening-kicker">22 desember 2022</p>
+    <h1 class="opening-names">
+      <span>Vian</span>
+      <span class="amp">&amp;</span>
+      <span>Valen</span>
+    </h1>
+    <p class="opening-years">4 years</p>
+    <p class="opening-line">masih kita, sayang. buka aja ya.</p>
+    <button class="start-btn" id="startBtn" type="button">buka ya</button>
+  </header>
+
+  <button class="sound-btn" id="soundBtn" type="button" hidden aria-pressed="false">
+    <span class="sound-dot" aria-hidden="true"></span>
+    <span id="soundLabel">lagunya off</span>
+  </button>
+  <audio id="bgm" loop preload="none"></audio>
+
+  <main id="story" hidden>
+    <section class="favorite" id="favorite">
+      <figure class="favorite-frame">
+        <img id="favoriteImg" alt="Vian dan Valen di kamar yang dihias buat ulang tahun Valen" />
+      </figure>
+      <div class="favorite-copy">
+        <p class="kicker">yang paling aku suka</p>
+        <h2>This one</h2>
+        <p>waktu ultah kamu, aku yang setup kamarnya. balon, sama banner HAPPY BIRTHDAY VALEN. kamu terharu banget waktu itu. foto ini yang paling aku suka, sampe sekarang.</p>
+      </div>
+    </section>
+
+    <section class="journey" id="journey" aria-label="foto-foto kita">
+      <div class="journey-intro reveal">
+        <p class="kicker">scroll aja</p>
+        <h2>That's us</h2>
+        <p>ga aku urutin tanggal, soalnya banyak yang ga ketulis. aku kelompokin dari yang kelihatan aja: selfie, makan, jalan, es, main, iseng. wkwk.</p>
+      </div>
+      <div id="chapters"></div>
+    </section>
+
+    <section class="stack-section" id="stackSection">
+      <div class="stack-copy reveal">
+        <p class="kicker">foto kita numpuk</p>
+        <h2>Drag, tap, or shuffle</h2>
+        <p>tarik fotonya. ketuk kalau mau liat lebih gede. kalau mau yang lain, acak aja.</p>
+        <button class="ghost-btn" id="shuffleBtn" type="button">acak lagi dong</button>
+      </div>
+      <div class="stack-stage" id="stackStage" aria-label="tumpukan foto kita"></div>
+    </section>
+
+    <section class="letter-section" id="letter">
+      <div class="letter-stage" id="letterStage">
+        <div class="envelope" aria-hidden="true">
+          <div class="envelope-back"></div>
+          <div class="envelope-flap"></div>
+          <div class="envelope-front"></div>
+          <div class="stamp">
+            <svg class="stamp-face" viewBox="0 0 54 64" aria-hidden="true">
+              <rect x="2" y="2" width="50" height="60" rx="1.5" fill="#f6ecdf" stroke="#8d4b55" stroke-width="1.2" stroke-dasharray="2.2 1.6"/>
+              <rect x="8" y="8" width="38" height="48" fill="none" stroke="#c9848a" stroke-width="0.8"/>
+              <circle cx="27" cy="28" r="7" fill="none" stroke="#8d4b55" stroke-width="1.1"/>
+              <path d="M27 22.5c2.2 2.4 2.2 6.2 0 8.6-2.2-2.4-2.2-6.2 0-8.6z" fill="#c9848a"/>
+              <path d="M21.5 30.5c2.6-1.2 6.4-1.2 9 0" fill="none" stroke="#8d4b55" stroke-width="1"/>
+              <text x="27" y="48" text-anchor="middle" fill="#8d4b55" font-size="7" font-family="Georgia, serif">4</text>
+            </svg>
+          </div>
+        </div>
+        <article class="letter">
+          <p class="kicker">buat kamu</p>
+          <h2>For Valen</h2>
+          <div class="letter-body">
+            <p>lebih dari 4 tahun kita udah kenal dan sampai saat ini kita masih bersama. aku sangat-sangat bersyukur bisa mengenalmu dan memilikimu sampai saat ini. mengenal banyak hal, mendapatkan teman ngobrol, bahagia saat beraktivitas denganmu, dan tetap menyayangimu sampai saat ini juga.</p>
+            <p>Even hanya melihat foto kita bersama, melihatmu tersenyum di foto tersebut, senyuman di wajahku langsung terlihat saat itu juga. betapa maha dahsyatnya dirimu di kehidupanku sayanggg. very very lucky to have u.</p>
+            <p>kamu terus beraktivitas, menjadi valen yang sama dengan kapasitas diri yang sudah meningkat seiring berjalannya waktu dan bertambahnya umur. still loving me as is.</p>
+            <p>Dan, segala kekurangan yang pernah kulakukan selama kita berhubungan selama ini, aku meminta maaf akan hal itu dan akan memperbaiki hal tersebut secara bertahap sampai hubungan ini berjalan baik.</p>
+            <p>im still loving u till now.</p>
+            <p class="letter-close">Happy anniversary ke 4 yaa cantikkuu</p>
+            <p class="letter-sign">dari Vian</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" id="closing">
+      <div class="closing-card reveal">
+        <p class="kicker">boleh nanya?</p>
+        <h2>Wanna keep going with me?</h2>
+        <p class="closing-note">jawab yang jujur aja ya. gapapa, yang penting kamu.</p>
+        <div class="choices" id="choices">
+          <button type="button" data-answer="lanjut" data-label="lanjut, sayang">lanjut, sayang</button>
+          <button type="button" data-answer="pelan" data-label="lanjut, tapi kita omongin pelan-pelan">lanjut, tapi kita omongin pelan-pelan</button>
+          <button type="button" data-answer="waktu" data-label="aku butuh waktu dulu">aku butuh waktu dulu</button>
+        </div>
+        <div class="answer-box" id="answerBox" hidden>
+          <p class="answer-kicker">jawaban kamu</p>
+          <p class="answer-text" id="answerText"></p>
+          <p class="answer-note" id="answerNote"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="tutup dulu">tutup dulu</button>
+    <img id="lightboxImg" alt="" />
+    <p id="lightboxCap"></p>
+  </div>
+
+  <script src="memories.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
