@@ -1,5 +1,4 @@
-import { hasAnswersAccess, hasSiteAccess, privateHeaders } from "../../lib/gate.js";
-import { gatePage, gateResponse } from "../../lib/gate-page.js";
+import { privateHeaders } from "../../lib/answers.js";
 import { sql } from "../../lib/db.js";
 
 export const dynamic = "force-dynamic";
@@ -59,26 +58,7 @@ function answersPage(latest, earlier) {
 </html>`;
 }
 
-export async function GET(request) {
-  if (!(await hasSiteAccess(request))) {
-    return gateResponse(gatePage({
-      title: "buat Valen, dari Vian",
-      kicker: "dulu satu kata",
-      heading: "situs ini tertutup",
-      action: "/api/unlock",
-      nextPath: "/for-vian",
-    }));
-  }
-
-  if (!(await hasAnswersAccess(request))) {
-    return gateResponse(gatePage({
-      title: "buat Vian",
-      kicker: "cuma buat kamu",
-      heading: "halaman ini tertutup",
-      action: "/api/unlock-answers",
-    }));
-  }
-
+export async function GET() {
   const rows = await sql(
     "select answer_label, created_at from answers where stage = $1 order by created_at desc, id desc",
     ["production"],

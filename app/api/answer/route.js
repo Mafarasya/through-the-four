@@ -1,6 +1,5 @@
-import { ANSWER_LABELS, privateHeaders } from "../../../lib/answers.js";
+import { ANSWER_LABELS, privateHeaders, sameOriginWrite } from "../../../lib/answers.js";
 import { sql } from "../../../lib/db.js";
-import { hasAnswersAccess, hasSiteAccess, sameOriginWrite } from "../../../lib/gate.js";
 
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
@@ -8,9 +7,6 @@ export const runtime = "nodejs";
 export async function POST(request) {
   if (!sameOriginWrite(request)) {
     return Response.json({ error: "tidak diizinkan" }, { status: 403, headers: privateHeaders() });
-  }
-  if (!(await hasSiteAccess(request))) {
-    return Response.json({ error: "tertutup" }, { status: 401, headers: privateHeaders() });
   }
 
   let body;
@@ -37,11 +33,7 @@ export async function POST(request) {
   );
 }
 
-export async function GET(request) {
-  if (!(await hasAnswersAccess(request))) {
-    return Response.json({ error: "private" }, { status: 401, headers: privateHeaders() });
-  }
-
+export async function GET() {
   const rows = await sql(
     "select answer_label, created_at from answers where stage = $1 order by created_at desc, id desc",
     ["production"],
