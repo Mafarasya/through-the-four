@@ -103,7 +103,7 @@ p { margin: 0; }
   opacity: 0;
   animation: rise 1.1s ease 1.05s forwards;
 }
-.start-btn, .ghost-btn, .choices button, .lightbox-close {
+.start-btn, .ghost-btn, .choices button, .wa-link, .lightbox-close {
   border: 0;
   cursor: pointer;
 }
@@ -485,8 +485,15 @@ main { position: relative; z-index: 2; }
   border-top: 1px solid rgba(246, 239, 230, 0.18);
 }
 .answer-kicker { color: var(--gold); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; }
-.answer-text { font-family: var(--serif); font-size: 1.35rem; margin: 6px 0 8px; }
-.answer-note { margin: 0; color: var(--muted); }
+.answer-text { font-family: var(--serif); font-size: 1.35rem; margin: 6px 0 14px; }
+.wa-link {
+  display: inline-flex;
+  color: var(--ink);
+  background: var(--paper);
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
 
 .lightbox {
   position: fixed;

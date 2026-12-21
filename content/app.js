@@ -1,4 +1,5 @@
 (() => {
+  const WA_NUMBER = "6282245671942";
   const MUSIC_CANDIDATES = [
     "audio/coming-up-roses.mp3",
     "audio/theres-only-me-and-you.mp3",
@@ -27,7 +28,7 @@
   const lightboxClose = document.getElementById("lightboxClose");
   const answerBox = document.getElementById("answerBox");
   const answerText = document.getElementById("answerText");
-  const answerNote = document.getElementById("answerNote");
+  const waLink = document.getElementById("waLink");
 
   const laptopQuery = window.matchMedia("(min-width: 900px)");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -44,6 +45,11 @@
 
   function isLaptop() {
     return laptopQuery.matches;
+  }
+
+  function whatsappUrl(label) {
+    const text = `Hai Vian, jawaban aku: ${label}`;
+    return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
   }
 
   function allMemoryPhotos() {
@@ -449,34 +455,20 @@
     if (event.key === "Escape" && !lightbox.hidden) closeLightbox();
   });
 
-  document.getElementById("choices").addEventListener("click", async (event) => {
+  document.getElementById("choices").addEventListener("click", (event) => {
     const button = event.target.closest("button[data-answer]");
-    if (!button || button.disabled) return;
+    if (!button) return;
     const key = button.dataset.answer;
     const label = ANSWERS[key] || button.dataset.label;
     document.querySelectorAll("#choices button").forEach((item) => {
       item.classList.toggle("is-picked", item === button);
-      item.disabled = true;
     });
     answerText.textContent = label;
-    answerNote.textContent = "sebentar ya, lagi disimpan.";
+    const href = whatsappUrl(label);
+    waLink.href = href;
     answerBox.hidden = false;
     answerBox.scrollIntoView({ behavior: reduceMotion.matches ? "auto" : "smooth", block: "nearest" });
-    try {
-      const response = await fetch("/api/answer", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ answer: key })
-      });
-      if (!response.ok) throw new Error("save failed");
-      answerNote.textContent = "tersimpan. makasih udah jawab, sayang.";
-    } catch (err) {
-      answerNote.textContent = "jawabannya kebaca, tapi belum kesimpan. coba ketuk lagi ya.";
-    } finally {
-      document.querySelectorAll("#choices button").forEach((item) => {
-        item.disabled = false;
-      });
-    }
+    window.open(href, "_blank", "noopener");
   });
 
   let laptopLayout = isLaptop();

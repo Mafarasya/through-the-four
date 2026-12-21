@@ -1,4 +1,4 @@
-import { privateHeaders } from "../../lib/answers.js";
+import { privateHeaders } from "../../lib/headers.js";
 import { readContent, resolveContent } from "../../lib/content.js";
 
 export const dynamic = "force-dynamic";
